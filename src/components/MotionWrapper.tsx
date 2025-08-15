@@ -1,22 +1,22 @@
 import React from "react";
 import { motion } from "framer-motion";
-import type { MotionProps } from "framer-motion";
+import type { MotionProps, Variants } from "framer-motion";
 
 interface MotionWrapperProps extends MotionProps {
   children: React.ReactNode;
   delay?: number;
 }
 
-// Default animations for sections
-const defaultAnimations = {
+
+const defaultAnimations: Variants = {
   hidden: { opacity: 0, y: 20 },
-  visible: (delay: number = 0) => ({
+  visible: (custom: number = 0) => ({
     opacity: 1,
     y: 0,
     transition: {
       duration: 0.6,
-      delay: delay,
-      ease: "easeOut",
+      delay: custom,
+      ease: [0.16, 1, 0.3, 1], 
     },
   }),
 };
